@@ -34,7 +34,7 @@
   <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
     <text x="60" y="88" fill="#2dd4bf" font-size="18" font-weight="600" letter-spacing="3">GRADUATION PROJECT · AI ASSISTIVE TECH</text>
     <text x="58" y="150" fill="#ffffff" font-size="56" font-weight="700">SignBridge</text>
-    <text x="60" y="194" fill="#c9d1d9" font-size="24" font-weight="300">Smart glove and Android app for deaf and speech-impaired people</text>
+    <text x="60" y="194" fill="#c9d1d9" font-size="24" font-weight="300">Smart gloves and Android app for deaf and dumb people</text>
     <g font-size="14" font-weight="600">
       <rect x="60" y="226" width="72" height="28" rx="14" fill="#14b8a6" fill-opacity="0.16" stroke="#14b8a6" stroke-opacity="0.6"/>
       <text x="96" y="245" fill="#99f6e4" text-anchor="middle">ESP32</text>
