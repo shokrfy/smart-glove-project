@@ -17,7 +17,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SettingsService.instance.load();
   _wireGloveToConversation();
-  runApp(const Sign2SpeakApp());
+  runApp(const SignBridgeApp());
 }
 
 /// Every sign the glove recognises goes into the conversation and, if
@@ -31,8 +31,8 @@ void _wireGloveToConversation() {
   });
 }
 
-class Sign2SpeakApp extends StatelessWidget {
-  const Sign2SpeakApp({super.key});
+class SignBridgeApp extends StatelessWidget {
+  const SignBridgeApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +44,7 @@ class Sign2SpeakApp extends StatelessWidget {
         ChangeNotifierProvider.value(value: ConversationService.instance),
       ],
       child: MaterialApp(
-        title: 'Sign2Speak',
+        title: 'SignBridge',
         debugShowCheckedModeBanner: false,
         theme: buildTheme(Brightness.light),
         darkTheme: buildTheme(Brightness.dark),

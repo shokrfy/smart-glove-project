@@ -1,10 +1,10 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sign2speak/core/gesture_stabilizer.dart';
-import 'package:sign2speak/core/glove_frame.dart';
-import 'package:sign2speak/core/scaler.dart';
-import 'package:sign2speak/core/sign_vocabulary.dart';
+import 'package:signbridge/core/gesture_stabilizer.dart';
+import 'package:signbridge/core/glove_frame.dart';
+import 'package:signbridge/core/scaler.dart';
+import 'package:signbridge/core/sign_vocabulary.dart';
 
 void main() {
   group('GloveFrameAssembler', () {

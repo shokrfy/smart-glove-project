@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="Sign2Speak" width="100%">
+  <img src="docs/banner.svg" alt="SignBridge" width="100%">
 </p>
 
 <p align="center">
@@ -10,7 +10,7 @@
   <a href="https://github.com/shokrfy/smart-glove-project/releases/latest"><img src="https://img.shields.io/github/v/release/shokrfy/smart-glove-project?style=flat-square&label=APK" alt="Download APK"></a>
 </p>
 
-**Sign2Speak** is my graduation project: a glove that reads sign language and an Android app that turns it into speech, and turns the other person's speech back into text and signs. A deaf person and a hearing person can hold a conversation with one phone between them.
+**SignBridge** is my graduation project: a smart glove and an AI-powered Android app for **deaf and speech-impaired people**. The glove reads sign language and the phone speaks it out loud; when the other person answers, the phone turns their speech back into text and hand signs. Two people can hold a full conversation with one phone between them.
 
 - **Sign → speech.** Five flex sensors measure how far each finger is bent, and an MPU6050 measures the hand's motion. An ESP32 sends the readings to the phone over an encrypted Bluetooth LE link. A TensorFlow Lite model on the phone recognises the sign, and the phone says it out loud in English or Arabic.
 - **Speech → sign.** The hearing person taps the microphone and talks. The app writes down what they said and shows the matching hand signs, so the deaf person can follow.

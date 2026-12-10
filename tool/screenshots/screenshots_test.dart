@@ -13,16 +13,16 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sign2speak/app/theme.dart';
-import 'package:sign2speak/core/gesture_stabilizer.dart';
-import 'package:sign2speak/core/sign_vocabulary.dart';
-import 'package:sign2speak/services/conversation_service.dart';
-import 'package:sign2speak/services/glove_service.dart';
-import 'package:sign2speak/services/settings_service.dart';
-import 'package:sign2speak/services/speech_service.dart';
-import 'package:sign2speak/ui/screens/home_screen.dart';
-import 'package:sign2speak/ui/screens/welcome_screen.dart';
-import 'package:sign2speak/ui/widgets/connect_sheet.dart';
+import 'package:signbridge/app/theme.dart';
+import 'package:signbridge/core/gesture_stabilizer.dart';
+import 'package:signbridge/core/sign_vocabulary.dart';
+import 'package:signbridge/services/conversation_service.dart';
+import 'package:signbridge/services/glove_service.dart';
+import 'package:signbridge/services/settings_service.dart';
+import 'package:signbridge/services/speech_service.dart';
+import 'package:signbridge/ui/screens/home_screen.dart';
+import 'package:signbridge/ui/screens/welcome_screen.dart';
+import 'package:signbridge/ui/widgets/connect_sheet.dart';
 
 const _fallback = ['Segoe UI', 'Segoe UI Emoji'];
 

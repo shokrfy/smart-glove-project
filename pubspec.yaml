@@ -1,5 +1,5 @@
-name: sign2speak
-description: "Sign2Speak: a smart glove and Android app that translate sign language to speech and speech back to signs."
+name: signbridge
+description: "SignBridge: a smart glove and Android app that translate sign language to speech and speech back to signs."
 publish_to: 'none'
 version: 2.0.0+2
 

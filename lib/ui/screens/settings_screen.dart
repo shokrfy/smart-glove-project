@@ -130,7 +130,7 @@ class SettingsScreen extends StatelessWidget {
             ),
             const ListTile(
               leading: Icon(Icons.info_outline_rounded),
-              title: Text('Sign2Speak'),
+              title: Text('SignBridge'),
               subtitle: Text('Smart glove graduation project, Faculty of Engineering, Tanta University'),
             ),
           ]),

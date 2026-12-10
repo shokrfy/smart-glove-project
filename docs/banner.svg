@@ -32,9 +32,9 @@
   </g>
 
   <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
-    <text x="60" y="88" fill="#2dd4bf" font-size="18" font-weight="600" letter-spacing="3">GRADUATION PROJECT · ASSISTIVE TECH</text>
-    <text x="58" y="150" fill="#ffffff" font-size="56" font-weight="700">Sign2Speak</text>
-    <text x="60" y="194" fill="#c9d1d9" font-size="24" font-weight="300">A smart glove and Android app for deaf and hearing people</text>
+    <text x="60" y="88" fill="#2dd4bf" font-size="18" font-weight="600" letter-spacing="3">GRADUATION PROJECT · AI ASSISTIVE TECH</text>
+    <text x="58" y="150" fill="#ffffff" font-size="56" font-weight="700">SignBridge</text>
+    <text x="60" y="194" fill="#c9d1d9" font-size="24" font-weight="300">Smart glove and Android app for deaf and speech-impaired people</text>
     <g font-size="14" font-weight="600">
       <rect x="60" y="226" width="72" height="28" rx="14" fill="#14b8a6" fill-opacity="0.16" stroke="#14b8a6" stroke-opacity="0.6"/>
       <text x="96" y="245" fill="#99f6e4" text-anchor="middle">ESP32</text>
@@ -44,8 +44,8 @@
       <text x="316" y="245" fill="#fcd34d" text-anchor="middle">TF Lite</text>
       <rect x="374" y="226" width="80" height="28" rx="14" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-opacity="0.6"/>
       <text x="414" y="245" fill="#93c5fd" text-anchor="middle">Flutter</text>
-      <rect x="464" y="226" width="112" height="28" rx="14" fill="#6366f1" fill-opacity="0.16" stroke="#6366f1" stroke-opacity="0.6"/>
-      <text x="520" y="245" fill="#c7d2fe" text-anchor="middle">EN · العربية</text>
+      <rect x="464" y="226" width="92" height="28" rx="14" fill="#6366f1" fill-opacity="0.16" stroke="#6366f1" stroke-opacity="0.6"/>
+      <text x="510" y="245" fill="#c7d2fe" text-anchor="middle">Edge AI</text>
     </g>
   </g>
 </svg>

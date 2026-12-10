@@ -43,7 +43,7 @@ jobs:
         run: flutter build apk --release
       - uses: actions/upload-artifact@v7
         with:
-          name: sign2speak-apk
+          name: signbridge-apk
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
 
@@ -82,9 +82,9 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: sign2speak-apk
-      - run: mv app-release.apk "Sign2Speak-${GITHUB_REF_NAME}.apk"
+          name: signbridge-apk
+      - run: mv app-release.apk "SignBridge-${GITHUB_REF_NAME}.apk"
       - uses: softprops/action-gh-release@v3
         with:
-          files: Sign2Speak-*.apk
+          files: SignBridge-*.apk
           generate_release_notes: true

@@ -1,5 +1,5 @@
 /*
- * Sign2Speak glove firmware (ESP32 + 5 flex sensors + MPU6050)
+ * SignBridge glove firmware (ESP32 + 5 flex sensors + MPU6050)
  *
  * Every SAMPLE_MS it reads the five flex sensors and the MPU6050, then:
  *   - prints one CSV-style line on Serial (used by ai/collect_data.py to

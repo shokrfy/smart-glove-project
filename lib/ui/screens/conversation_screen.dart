@@ -22,7 +22,7 @@ class ConversationScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Sign2Speak'),
+        title: const Text('SignBridge'),
         actions: [
           const GloveStatusChip(),
           if (messages.isNotEmpty)

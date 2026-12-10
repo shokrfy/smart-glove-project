@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.shokrfy.sign2speak"
+    namespace = "com.shokrfy.signbridge"
     // permission_handler 13 needs API 37 to compile against (runtime minSdk is unchanged).
     compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
@@ -16,7 +16,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.shokrfy.sign2speak"
+        applicationId = "com.shokrfy.signbridge"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

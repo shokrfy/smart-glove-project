@@ -27,10 +27,10 @@ class WelcomeScreen extends StatelessWidget {
                           child: Image.asset('assets/images/app_icon.png', width: 84, height: 84),
                         ),
                         const SizedBox(height: 28),
-                        Text('Sign2Speak', style: theme.textTheme.displaySmall?.copyWith(fontWeight: FontWeight.w800)),
+                        Text('SignBridge', style: theme.textTheme.displaySmall?.copyWith(fontWeight: FontWeight.w800)),
                         const SizedBox(height: 8),
                         Text(
-                          'A smart glove and an app that let a deaf person and a hearing person talk to each other.',
+                          'A smart glove and an AI app that give deaf and speech-impaired people a voice, and let them read what others say.',
                           style: theme.textTheme.titleMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                         ),
                         const SizedBox(height: 36),
