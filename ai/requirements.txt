@@ -1,0 +1,5 @@
+tensorflow>=2.16
+pandas>=2.0
+scikit-learn>=1.4
+matplotlib>=3.8
+pyserial>=3.5

@@ -2,108 +2,66 @@ import 'package:flutter/services.dart';
 import 'package:logger/logger.dart';
 import 'package:tflite_flutter/tflite_flutter.dart';
 
+import '../core/gesture_stabilizer.dart';
+import '../core/scaler.dart';
+
+/// Runs the gesture model (assets/gesture_model.tflite) on the phone.
+/// The model, its labels and its scaler all come from ai/train.py.
 class AIService {
-  static final AIService _instance = AIService._internal();
-  factory AIService() => _instance;
-  AIService._internal();
+  AIService._();
+  static final AIService instance = AIService._();
 
   final _log = Logger();
-  late Interpreter _interpreter;
-  late int _numOutputs;
-  final List<String> _labels = [];
-  bool _isLoaded = false;
+  Interpreter? _interpreter;
+  FeatureScaler? _scaler;
+  List<String> _labels = const [];
+  Future<void>? _loading;
 
-  /// عدد القيم المطلوبة للموديل (Flex1-Flex5 + AccX-AccZ + GyroX-GyroZ) = 11
-  static const int _inputSize = 11;
+  bool get isLoaded => _interpreter != null && _scaler != null;
+  List<String> get labels => _labels;
 
-  Future<void> loadModel() async {
+  /// Safe to call more than once: the model is loaded a single time.
+  Future<void> load() => _loading ??= _load();
+
+  Future<void> _load() async {
     try {
-      _log.i('📦 Loading TFLite model…');
-
+      _scaler = FeatureScaler.fromJson(await rootBundle.loadString('assets/scaler.json'));
+      _labels =
+          (await rootBundle.loadString(
+            'assets/gesture_labels.txt',
+          )).split('\n').map((l) => l.trim()).where((l) => l.isNotEmpty).toList();
       _interpreter = await Interpreter.fromAsset(
         'assets/gesture_model.tflite',
         options: InterpreterOptions()..threads = 2,
       );
-      _numOutputs = _interpreter.getOutputTensor(0).shape[1];
 
-      final raw = await rootBundle.loadString('assets/gesture_labels.txt');
-      _labels
-        ..clear()
-        ..addAll(
-          raw.split('\n').map((e) => e.trim()).where((e) => e.isNotEmpty),
-        );
-
-      if (_labels.length != _numOutputs) {
-        _log.w(
-          '⚠️ labels (${_labels.length}) ≠ model outputs ($_numOutputs). '
-          'Using indexes instead of names where necessary.',
-        );
+      final outputs = _interpreter!.getOutputTensor(0).shape.last;
+      if (outputs != _labels.length) {
+        _log.w('Model has $outputs outputs but there are ${_labels.length} labels');
       }
-
-      _isLoaded = true;
-      _log.i('✅ Model ready ($_numOutputs classes)');
+      _log.i('Gesture model ready: ${_labels.length} gestures');
     } catch (e) {
-      _log.e('❌ loadModel failed: $e');
+      _loading = null;
+      _log.e('Could not load the gesture model: $e');
+      rethrow;
     }
   }
 
-  /// [input] يجب أن يحتوى **11** قيمة بالترتيب:
-  /// Flex1, Flex2, Flex3, Flex4, Flex5, AccX, AccY, AccZ, GyroX, GyroY, GyroZ
-  String? predict(List<double> input) {
-    if (!_isLoaded) return null;
-    if (input.length != _inputSize) {
-      _log.w('⚠️ Expected $_inputSize inputs, got ${input.length}');
-      return null;
+  /// [raw] is one sensor frame in GloveFrameAssembler.features order.
+  Prediction? predict(List<double> raw) {
+    final interpreter = _interpreter;
+    final scaler = _scaler;
+    if (interpreter == null || scaler == null) return null;
+
+    final input = [scaler.transform(raw)];
+    final output = [List<double>.filled(_labels.length, 0)];
+    interpreter.run(input, output);
+
+    final probs = output.first;
+    var best = 0;
+    for (var i = 1; i < probs.length; i++) {
+      if (probs[i] > probs[best]) best = i;
     }
-
-    // الشكل المطلوب للموديل: [1, 11]
-    final output = List.generate(1, (_) => List.filled(_numOutputs, 0.0));
-    _interpreter.run([input], output);
-
-    final probs = output[0];
-    final max = probs.reduce((a, b) => a > b ? a : b);
-    final idx = probs.indexOf(max);
-
-    final label = idx < _labels.length ? _labels[idx] : 'Gesture_$idx';
-
-    _log.i('🤖 $label (${max.toStringAsFixed(2)})');
-    return label;
+    return Prediction(_labels[best], probs[best]);
   }
-
-  bool get isModelLoaded => _isLoaded;
-}
-
-/// Apply StandardScaler (mean/std) exactly like Python training
-List<double> applyStandardScaler(List<double> input) {
-  const means = [
-    3619.263499,
-    3525.562635,
-    3781.760259,
-    3558.464363,
-    4095.000000,
-    12631.641469,
-    4355.637149,
-    3.330454,
-    -331.132829,
-    27.801296,
-    -439.443844,
-  ];
-  const stds = [
-    137.527597,
-    295.856223,
-    443.162831,
-    248.358456,
-    1.000000,
-    4404.401685,
-    7630.018912,
-    6435.828179,
-    8879.383146,
-    6977.595363,
-    7666.527167,
-  ];
-
-  return List<double>.generate(
-    input.length,
-    (i) => (input[i] - means[i]) / stds[i],
-  );
 }

@@ -1,30 +1,63 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sign2speak/app/theme.dart';
+import 'package:sign2speak/core/sign_vocabulary.dart';
+import 'package:sign2speak/services/conversation_service.dart';
+import 'package:sign2speak/services/glove_service.dart';
+import 'package:sign2speak/services/settings_service.dart';
+import 'package:sign2speak/services/speech_service.dart';
+import 'package:sign2speak/ui/screens/conversation_screen.dart';
+import 'package:sign2speak/ui/screens/phrasebook_screen.dart';
+import 'package:sign2speak/ui/screens/welcome_screen.dart';
 
-import 'package:the_graduation_project/main.dart';
+Widget _app(Widget child) => MultiProvider(
+  providers: [
+    ChangeNotifierProvider.value(value: SettingsService.instance),
+    ChangeNotifierProvider.value(value: GloveService.instance),
+    ChangeNotifierProvider.value(value: SpeechService.instance),
+    ChangeNotifierProvider.value(value: ConversationService.instance),
+  ],
+  child: MaterialApp(theme: buildTheme(Brightness.light), home: child),
+);
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    await SettingsService.instance.load();
+    ConversationService.instance.clear();
+  });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  testWidgets('welcome screen explains both directions', (tester) async {
+    await tester.pumpWidget(_app(const WelcomeScreen()));
+    expect(find.text('Sign2Speak'), findsOneWidget);
+    expect(find.text('Sign, and the phone speaks'), findsOneWidget);
+    expect(find.text('Speak, and see the signs'), findsOneWidget);
+    expect(find.text('Get started'), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+  testWidgets('phrasebook lists the signs and filters in Arabic', (tester) async {
+    await tester.pumpWidget(_app(const PhrasebookScreen()));
+    expect(find.text('Hello'), findsOneWidget);
+
+    await tester.enterText(find.byType(SearchBar), 'عطشان');
     await tester.pump();
+    expect(find.text("I'm thirsty"), findsOneWidget);
+    expect(find.text('Hello'), findsNothing);
+  });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  testWidgets('conversation shows the glove sign and the spoken sentence as signs', (tester) async {
+    ConversationService.instance
+      ..add(ConversationMessage.sign(signById('I Need Help')!))
+      ..add(ConversationMessage.speech('Okay, come here please'));
+
+    await tester.pumpWidget(_app(const ConversationScreen()));
+
+    expect(find.text('I need help'), findsOneWidget); // glove bubble
+    expect(find.text('أحتاج مساعدة'), findsOneWidget); // its Arabic line
+    expect(find.text('Come here'), findsOneWidget); // sign chip for the speech
+    expect(find.text('Please'), findsOneWidget);
+    expect(find.text('OK'), findsOneWidget);
   });
 }

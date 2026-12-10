@@ -6,9 +6,9 @@ plugins {
 }
 
 android {
-    namespace = "com.example.the_graduation_project"
+    namespace = "com.shokrfy.sign2speak"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = "27.0.12077973"  // خليتها مرة واحدة
+    ndkVersion = "27.0.12077973"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -20,7 +20,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.the_graduation_project"
+        applicationId = "com.shokrfy.sign2speak"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

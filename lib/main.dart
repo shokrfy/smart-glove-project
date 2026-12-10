@@ -1,53 +1,55 @@
-import 'package:flutter/material.dart';
-import 'package:the_graduation_project/the_app_ui/the_screens/welcome_screen.dart';
-import 'package:the_graduation_project/the_app_ui/the_screens/the_splash_screen.dart';
-import 'package:the_graduation_project/the_app_ui/the_screens/the_pairing_screen.dart';
-import 'package:the_graduation_project/the_app_ui/the_screens/the_home_screen.dart';
-import 'package:the_graduation_project/the_app_ui/the_screens/the_auth_screens/the_auth_screen.dart';
-import 'package:the_graduation_project/the_app_ui/the_screens/the_auth_screens/the_login_screen.dart';
-import 'package:the_graduation_project/the_app_ui/the_screens/the_auth_screens/the_signin_screen.dart';
-import 'package:the_graduation_project/the_app_ui/the_screens/the_views/the_geasture_costimize_view.dart';
-import 'package:the_graduation_project/the_app_ui/the_screens/the_views/the_help_view.dart';
-import 'package:the_graduation_project/the_app_ui/the_screens/the_views/the_setting_view.dart';
-import 'package:the_graduation_project/the_app_ui/the_screens/the_views/the_user_account_view.dart';
+import 'dart:async';
 
-void main() {
-  runApp(const MyApp());
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import 'app/theme.dart';
+import 'core/sign_vocabulary.dart';
+import 'services/conversation_service.dart';
+import 'services/glove_service.dart';
+import 'services/settings_service.dart';
+import 'services/speech_service.dart';
+import 'services/voice_service.dart';
+import 'ui/screens/home_screen.dart';
+import 'ui/screens/welcome_screen.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await SettingsService.instance.load();
+  _wireGloveToConversation();
+  runApp(const Sign2SpeakApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+/// Every sign the glove recognises goes into the conversation and, if
+/// auto-speak is on, is read out loud for the hearing person.
+void _wireGloveToConversation() {
+  GloveService.instance.signs.listen((Sign sign) {
+    ConversationService.instance.add(ConversationMessage.sign(sign));
+    if (SettingsService.instance.autoSpeak) {
+      unawaited(VoiceService.instance.speakSign(sign));
+    }
+  });
+}
+
+class Sign2SpeakApp extends StatelessWidget {
+  const Sign2SpeakApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Smart Glove',
-      theme: ThemeData(primarySwatch: Colors.blue),
-
-      // تظهر أولاً شاشة الترحيب
-      initialRoute: TheSplashScreen.theRoutName,
-
-      routes: {
-        // شاشة الترحيب
-        WelcomeScreen.routeName: (context) => const WelcomeScreen(),
-        // شاشة الـ Splash برابط "/splash"
-        TheSplashScreen.theRoutName: (context) => const TheSplashScreen(),
-        // شاشة الاقتران
-        PairingScreen.theRouteName: (context) => const PairingScreen(),
-        // الشاشة الرئيسية
-        HomeScreen.theRouteName: (context) => const HomeScreen(),
-        // شاشات المصادقة
-        AuthScreen.theRouteName: (context) => const AuthScreen(),
-        LoginScreen.theRouteName: (context) => const LoginScreen(),
-        SignInScreen.theRouteName: (context) => const SignInScreen(),
-        // باقي الشاشات
-        GestureCustomizeScreen.theRouteName: (context) =>
-            const GestureCustomizeScreen(),
-        HelpScreen.theRouteName: (context) => const HelpScreen(),
-        SettingsScreen.theRouteName: (context) => const SettingsScreen(),
-        UserAccountScreen.theRouteName: (context) => const UserAccountScreen(),
-      },
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: SettingsService.instance),
+        ChangeNotifierProvider.value(value: GloveService.instance),
+        ChangeNotifierProvider.value(value: SpeechService.instance),
+        ChangeNotifierProvider.value(value: ConversationService.instance),
+      ],
+      child: MaterialApp(
+        title: 'Sign2Speak',
+        debugShowCheckedModeBanner: false,
+        theme: buildTheme(Brightness.light),
+        darkTheme: buildTheme(Brightness.dark),
+        home: SettingsService.instance.onboardingDone ? const HomeScreen() : const WelcomeScreen(),
+      ),
     );
   }
 }

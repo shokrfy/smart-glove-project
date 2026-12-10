@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1f1d"/>
+      <stop offset="1" stop-color="#0d1117"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.12" cy="0.2" r="0.6">
+      <stop offset="0" stop-color="#14b8a6" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#14b8a6" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5eead4"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a5b4fc"/></marker>
+  </defs>
+  <rect width="1200" height="300" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="300" rx="18" fill="url(#glow)"/>
+
+  <!-- glove <-> phone -->
+  <g transform="translate(790,48)" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="40" y="112" font-size="96" text-anchor="middle">🧤</text>
+    <rect x="228" y="0" width="128" height="204" rx="20" fill="#111827" stroke="#334155" stroke-width="2"/>
+    <rect x="240" y="22" width="104" height="38" rx="10" fill="#14b8a6" fill-opacity="0.22"/>
+    <text x="292" y="47" fill="#99f6e4" font-size="15" font-weight="700" text-anchor="middle">👋 Hello</text>
+    <rect x="240" y="72" width="104" height="38" rx="10" fill="#6366f1" fill-opacity="0.25"/>
+    <text x="292" y="97" fill="#c7d2fe" font-size="14" font-weight="600" text-anchor="middle">Come here</text>
+    <rect x="240" y="122" width="104" height="38" rx="10" fill="#14b8a6" fill-opacity="0.22"/>
+    <text x="292" y="147" fill="#99f6e4" font-size="15" font-weight="700" text-anchor="middle">🫶 شكرًا</text>
+    <circle cx="292" cy="184" r="10" fill="#14b8a6"/>
+    <path d="M100,60 C150,40 180,40 222,52" fill="none" stroke="#5eead4" stroke-width="2.5" marker-end="url(#a)"/>
+    <text x="160" y="34" fill="#5eead4" font-size="13" text-anchor="middle">sign → speech</text>
+    <path d="M222,150 C180,170 150,170 100,150" fill="none" stroke="#a5b4fc" stroke-width="2.5" marker-end="url(#b)"/>
+    <text x="160" y="190" fill="#a5b4fc" font-size="13" text-anchor="middle">speech → sign</text>
+  </g>
+
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="60" y="88" fill="#2dd4bf" font-size="18" font-weight="600" letter-spacing="3">GRADUATION PROJECT · ASSISTIVE TECH</text>
+    <text x="58" y="150" fill="#ffffff" font-size="56" font-weight="700">Sign2Speak</text>
+    <text x="60" y="194" fill="#c9d1d9" font-size="24" font-weight="300">A smart glove and Android app for deaf and hearing people</text>
+    <g font-size="14" font-weight="600">
+      <rect x="60" y="226" width="72" height="28" rx="14" fill="#14b8a6" fill-opacity="0.16" stroke="#14b8a6" stroke-opacity="0.6"/>
+      <text x="96" y="245" fill="#99f6e4" text-anchor="middle">ESP32</text>
+      <rect x="142" y="226" width="116" height="28" rx="14" fill="#14b8a6" fill-opacity="0.16" stroke="#14b8a6" stroke-opacity="0.6"/>
+      <text x="200" y="245" fill="#99f6e4" text-anchor="middle">Encrypted BLE</text>
+      <rect x="268" y="226" width="96" height="28" rx="14" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-opacity="0.6"/>
+      <text x="316" y="245" fill="#fcd34d" text-anchor="middle">TF Lite</text>
+      <rect x="374" y="226" width="80" height="28" rx="14" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-opacity="0.6"/>
+      <text x="414" y="245" fill="#93c5fd" text-anchor="middle">Flutter</text>
+      <rect x="464" y="226" width="112" height="28" rx="14" fill="#6366f1" fill-opacity="0.16" stroke="#6366f1" stroke-opacity="0.6"/>
+      <text x="520" y="245" fill="#c7d2fe" text-anchor="middle">EN · العربية</text>
+    </g>
+  </g>
+</svg>

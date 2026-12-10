@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.tflite binary
+*.png binary
+*.jpg binary
+*.bat text eol=crlf

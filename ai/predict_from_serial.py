@@ -1,62 +1,53 @@
-import serial
+"""Live test of the exported model on a PC, with the glove on USB serial.
+
+    python predict_from_serial.py --port COM3
+
+Uses the same files the app uses (assets/gesture_model.tflite, labels and
+scaler.json), so if it works here it behaves the same on the phone.
+"""
+import argparse
+import json
+from pathlib import Path
+
 import numpy as np
-import pandas as pd
+import serial
 import tensorflow as tf
-from sklearn.preprocessing import StandardScaler
 
-# ====== الإعدادات ======
-SERIAL_PORT = 'COM3'      # ← غيّرها حسب جهازك
-BAUD_RATE = 115200
-EXPECTED_KEYS = ["Flex1", "Flex2", "Flex3", "Flex4", "Flex5", "AccX", "AccY", "AccZ", "GyroX", "GyroY", "GyroZ"]
+from collect_data import parse_line
 
-# ====== تحميل النموذج ======
-model = tf.keras.models.load_model("gesture_model.h5")
-labels = np.load("gesture_labels.npy", allow_pickle=True)
+ASSETS = Path(__file__).resolve().parent.parent / "assets"
 
 
-# ====== إعداد Scaler بنفس التدريب ======
-df = pd.read_csv("gesture_data.csv")
-df = df.drop(columns=["Timestamp", "Temp"])
-X = df.drop(columns=["Gesture_Label"])
-scaler = StandardScaler()
-scaler.fit(X)
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--port", required=True)
+    ap.add_argument("--baud", type=int, default=115200)
+    ap.add_argument("--min-confidence", type=float, default=0.80)
+    args = ap.parse_args()
 
-# ====== فتح السيريال ======
-try:
-    ser = serial.Serial(SERIAL_PORT, BAUD_RATE)
-    print(f"[✓] Connected to {SERIAL_PORT}")
-except:
-    print("[X] Couldn't connect to Serial.")
-    exit()
+    scaler = json.loads((ASSETS / "scaler.json").read_text(encoding="utf-8"))
+    labels = [l for l in (ASSETS / "gesture_labels.txt").read_text(encoding="utf-8").splitlines() if l]
+    mean, std = np.array(scaler["mean"]), np.array(scaler["std"])
 
-print("\n🚀 Waiting for real-time gestures from glove...\n")
+    interpreter = tf.lite.Interpreter(model_path=str(ASSETS / "gesture_model.tflite"))
+    interpreter.allocate_tensors()
+    inp = interpreter.get_input_details()[0]["index"]
+    out = interpreter.get_output_details()[0]["index"]
 
-# ====== قراءة القيم والتنبؤ ======
-while True:
-    try:
-        line = ser.readline().decode().strip()
-        if not line or ":" not in line:
-            continue
+    with serial.Serial(args.port, args.baud, timeout=2) as ser:
+        print("Waiting for glove data...")
+        while True:
+            values = parse_line(ser.readline().decode(errors="ignore").strip())
+            if values is None:
+                continue
+            x = (np.array([values[k] for k in scaler["features"]]) - mean) / std
+            interpreter.set_tensor(inp, x.astype(np.float32)[None, :])
+            interpreter.invoke()
+            probs = interpreter.get_tensor(out)[0]
+            i = int(probs.argmax())
+            mark = "" if probs[i] >= args.min_confidence else "   (low confidence)"
+            print(f"{labels[i]:<14} {probs[i]:6.1%}{mark}")
 
-        parts = line.split(",")
-        values = {}
 
-        for part in parts:
-            if ':' in part:
-                key, val = part.split(":")
-                if key in EXPECTED_KEYS:
-                    values[key] = float(val.strip())
-
-        if len(values) == len(EXPECTED_KEYS):
-            input_list = [values[key] for key in EXPECTED_KEYS]
-            input_array = np.array([input_list])
-            input_scaled = scaler.transform(input_array)
-
-            pred = model.predict(input_scaled)
-            pred_index = np.argmax(pred)
-            pred_label = labels[pred_index]
-            confidence = pred[0][pred_index]
-
-            print(f"🖐️ Gesture: {pred_label} | 🔍 Confidence: {confidence:.2%}")
-    except Exception as e:
-        print(f"[!] Error: {e}")
+if __name__ == "__main__":
+    main()

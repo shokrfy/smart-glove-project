@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8b949e"/></marker>
+    <marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2dd4bf"/></marker>
+    <marker id="i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#818cf8"/></marker>
+  </defs>
+  <rect width="1100" height="640" rx="14" fill="#0d1117"/>
+  <text x="30" y="40" fill="#ffffff" font-size="20" font-weight="700">How Sign2Speak works</text>
+  <text x="30" y="62" fill="#8b949e" font-size="13">Two directions on one phone. Everything except speech recognition runs offline.</text>
+
+  <!-- glove -->
+  <rect x="30" y="92" width="250" height="228" rx="14" fill="#161b22" stroke="#30363d"/>
+  <text x="50" y="120" fill="#e6edf3" font-size="15" font-weight="700">The glove</text>
+  <rect x="50" y="136" width="210" height="40" rx="8" fill="#2dd4bf" fill-opacity="0.12" stroke="#2dd4bf" stroke-opacity="0.6"/>
+  <text x="155" y="161" fill="#99f6e4" font-size="12.5" text-anchor="middle">5 flex sensors (finger bend)</text>
+  <rect x="50" y="186" width="210" height="40" rx="8" fill="#2dd4bf" fill-opacity="0.12" stroke="#2dd4bf" stroke-opacity="0.6"/>
+  <text x="155" y="211" fill="#99f6e4" font-size="12.5" text-anchor="middle">MPU6050 (accel + gyro)</text>
+  <rect x="50" y="244" width="210" height="56" rx="8" fill="#e7e7e7" fill-opacity="0.06" stroke="#8b949e"/>
+  <text x="155" y="267" fill="#e6edf3" font-size="13" font-weight="700" text-anchor="middle">ESP32</text>
+  <text x="155" y="286" fill="#8b949e" font-size="11.5" text-anchor="middle">11 values · 10 times a second</text>
+  <line x1="155" y1="226" x2="155" y2="242" stroke="#8b949e" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <!-- ble -->
+  <line x1="282" y1="272" x2="368" y2="272" stroke="#2dd4bf" stroke-width="2.5" marker-end="url(#t)"/>
+  <text x="325" y="256" fill="#2dd4bf" font-size="11.5" text-anchor="middle">BLE</text>
+  <text x="325" y="294" fill="#8b949e" font-size="10.5" text-anchor="middle">encrypted,</text>
+  <text x="325" y="308" fill="#8b949e" font-size="10.5" text-anchor="middle">passkey bond</text>
+
+  <!-- phone -->
+  <rect x="370" y="92" width="700" height="430" rx="16" fill="#161b22" stroke="#30363d"/>
+  <text x="390" y="120" fill="#e6edf3" font-size="15" font-weight="700">The app (Flutter, Android)</text>
+
+  <!-- sign to speech -->
+  <text x="390" y="152" fill="#2dd4bf" font-size="12" font-weight="700" letter-spacing="1.5">SIGN → SPEECH</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="390" y="166" width="120" height="52" rx="9" fill="#0b0f15" stroke="#2dd4bf" stroke-opacity="0.6"/>
+    <text x="450" y="188" fill="#e6edf3" font-weight="600">Frame</text><text x="450" y="205" fill="#8b949e" font-size="11">11 sensor values</text>
+    <rect x="530" y="166" width="120" height="52" rx="9" fill="#0b0f15" stroke="#2dd4bf" stroke-opacity="0.6"/>
+    <text x="590" y="188" fill="#e6edf3" font-weight="600">Scaler</text><text x="590" y="205" fill="#8b949e" font-size="11">scaler.json</text>
+    <rect x="670" y="166" width="120" height="52" rx="9" fill="#0b0f15" stroke="#2dd4bf" stroke-opacity="0.6"/>
+    <text x="730" y="188" fill="#e6edf3" font-weight="600">TFLite model</text><text x="730" y="205" fill="#8b949e" font-size="11">19 signs, on-device</text>
+    <rect x="810" y="166" width="120" height="52" rx="9" fill="#0b0f15" stroke="#2dd4bf" stroke-opacity="0.6"/>
+    <text x="870" y="188" fill="#e6edf3" font-weight="600">Stabiliser</text><text x="870" y="205" fill="#8b949e" font-size="11">held + confident</text>
+    <rect x="950" y="166" width="100" height="52" rx="9" fill="#2dd4bf" fill-opacity="0.15" stroke="#2dd4bf"/>
+    <text x="1000" y="188" fill="#99f6e4" font-weight="700">Speaks it</text><text x="1000" y="205" fill="#8b949e" font-size="11">EN or AR voice</text>
+  </g>
+  <g stroke="#2dd4bf" stroke-width="1.8" marker-end="url(#t)">
+    <line x1="510" y1="192" x2="528" y2="192"/><line x1="650" y1="192" x2="668" y2="192"/>
+    <line x1="790" y1="192" x2="808" y2="192"/><line x1="930" y1="192" x2="948" y2="192"/>
+  </g>
+
+  <!-- conversation -->
+  <rect x="560" y="250" width="320" height="64" rx="12" fill="#0b0f15" stroke="#8b949e"/>
+  <text x="720" y="276" fill="#e6edf3" font-size="13.5" font-weight="700" text-anchor="middle">Conversation screen</text>
+  <text x="720" y="296" fill="#8b949e" font-size="11.5" text-anchor="middle">glove signs on the left · spoken words + signs on the right</text>
+  <line x1="870" y1="220" x2="790" y2="248" stroke="#2dd4bf" stroke-width="1.6" marker-end="url(#t)"/>
+
+  <!-- speech to sign -->
+  <text x="390" y="352" fill="#818cf8" font-size="12" font-weight="700" letter-spacing="1.5">SPEECH → SIGN</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="390" y="366" width="130" height="52" rx="9" fill="#818cf8" fill-opacity="0.15" stroke="#818cf8"/>
+    <text x="455" y="388" fill="#c7d2fe" font-weight="700">Microphone</text><text x="455" y="405" fill="#8b949e" font-size="11">hearing person</text>
+    <rect x="545" y="366" width="140" height="52" rx="9" fill="#0b0f15" stroke="#818cf8" stroke-opacity="0.6"/>
+    <text x="615" y="388" fill="#e6edf3" font-weight="600">Speech to text</text><text x="615" y="405" fill="#8b949e" font-size="11">English or Arabic</text>
+    <rect x="710" y="366" width="160" height="52" rx="9" fill="#0b0f15" stroke="#818cf8" stroke-opacity="0.6"/>
+    <text x="790" y="388" fill="#e6edf3" font-weight="600">Sign matcher</text><text x="790" y="405" fill="#8b949e" font-size="11">phrases, dialect, spelling</text>
+    <rect x="895" y="366" width="155" height="52" rx="9" fill="#0b0f15" stroke="#818cf8" stroke-opacity="0.6"/>
+    <text x="972" y="388" fill="#e6edf3" font-weight="600">Text + hand signs</text><text x="972" y="405" fill="#8b949e" font-size="11">for the deaf person</text>
+  </g>
+  <g stroke="#818cf8" stroke-width="1.8" marker-end="url(#i)">
+    <line x1="520" y1="392" x2="543" y2="392"/><line x1="685" y1="392" x2="708" y2="392"/><line x1="870" y1="392" x2="893" y2="392"/>
+  </g>
+  <line x1="940" y1="364" x2="860" y2="318" stroke="#818cf8" stroke-width="1.6" marker-end="url(#i)"/>
+
+  <text x="390" y="458" fill="#8b949e" font-size="12">Also in the app: a phrasebook (tap a sign to speak it), demo mode without the glove,</text>
+  <text x="390" y="476" fill="#8b949e" font-size="12">live sensor view, adjustable confidence, voice speed and language.</text>
+  <text x="390" y="502" fill="#8b949e" font-size="12">Services: glove_service · ai_service · speech_service · voice_service · settings · conversation</text>
+
+  <!-- training -->
+  <rect x="30" y="350" width="310" height="172" rx="14" fill="#161b22" stroke="#30363d"/>
+  <text x="50" y="378" fill="#e6edf3" font-size="15" font-weight="700">Training (ai/, on a PC)</text>
+  <g font-size="12" fill="#c9d1d9">
+    <text x="50" y="404">1. collect_data.py records labelled samples</text>
+    <text x="68" y="422" fill="#8b949e">glove on USB serial → gesture_data.csv</text>
+    <text x="50" y="446">2. train.py trains a small neural network</text>
+    <text x="68" y="464" fill="#8b949e">926 samples · 19 signs · 99.5% on test split</text>
+    <text x="50" y="488">3. exports model, labels and scaler</text>
+    <text x="68" y="506" fill="#8b949e">straight into the app's assets/</text>
+  </g>
+  <line x1="340" y1="470" x2="368" y2="470" stroke="#8b949e" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+
+  <text x="30" y="580" fill="#8b949e" font-size="12">Firmware: firmware/esp32_glove (Arduino, ESP32 core 4.x). The same serial format feeds training, so new signs can be recorded and retrained</text>
+  <text x="30" y="598" fill="#8b949e" font-size="12">without touching the app code: the app reads the new labels and scaler at start-up.</text>
+</svg>

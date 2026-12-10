@@ -1,0 +1,28 @@
+samples: 926 (740 train / 186 test)
+test accuracy: 99.5%
+
+              precision    recall  f1-score   support
+
+   Come Here       1.00      1.00      1.00        10
+     Goodbye       1.00      0.90      0.95        10
+       Hello       1.00      1.00      1.00        10
+  I Love You       1.00      1.00      1.00        10
+ I Need Help       1.00      1.00      1.00        10
+  I'm Hungry       1.00      1.00      1.00         9
+    I'm Sick       1.00      1.00      1.00        10
+   I'm Sorry       1.00      1.00      1.00        10
+ I'm Thirsty       1.00      1.00      1.00         9
+          No       1.00      1.00      1.00        10
+          Ok       1.00      1.00      1.00        10
+      Please       1.00      1.00      1.00        10
+       Sleep       1.00      1.00      1.00         9
+        Stop       1.00      1.00      1.00        10
+   Thank You       0.90      1.00      0.95         9
+       What?       1.00      1.00      1.00        10
+        Why?       1.00      1.00      1.00        10
+         Yes       1.00      1.00      1.00        10
+         You       1.00      1.00      1.00        10
+
+    accuracy                           0.99       186
+   macro avg       0.99      0.99      0.99       186
+weighted avg       1.00      0.99      0.99       186
