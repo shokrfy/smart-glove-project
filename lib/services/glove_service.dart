@@ -109,7 +109,8 @@ class GloveService extends ChangeNotifier {
 
     try {
       _set(GloveStatus.connecting);
-      await device.connect(autoConnect: false, timeout: const Duration(seconds: 15));
+      // flutter_blue_plus is free for non-commercial and educational projects.
+      await device.connect(license: License.nonprofit, autoConnect: false, timeout: const Duration(seconds: 15));
       _device = device;
 
       // The glove only shares data over an encrypted, authenticated link.

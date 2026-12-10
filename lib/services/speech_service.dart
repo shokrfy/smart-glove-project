@@ -67,10 +67,13 @@ class SpeechService extends ChangeNotifier {
     notifyListeners();
 
     await _stt.listen(
-      localeId: localeId,
-      listenFor: const Duration(seconds: 20),
-      pauseFor: const Duration(seconds: 3),
-      listenOptions: SpeechListenOptions(partialResults: true, cancelOnError: true),
+      listenOptions: SpeechListenOptions(
+        localeId: localeId,
+        listenFor: const Duration(seconds: 20),
+        pauseFor: const Duration(seconds: 3),
+        partialResults: true,
+        cancelOnError: true,
+      ),
       onSoundLevelChange: (db) {
         level = ((db + 2) / 12).clamp(0.0, 1.0);
         notifyListeners();
