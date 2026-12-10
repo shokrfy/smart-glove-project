@@ -1,3 +1,4 @@
+// ignore_for_file: invalid_use_of_visible_for_testing_member
 // Renders README screenshots straight from the app's widgets.
 //
 //   flutter test tool/screenshots --update-goldens \
